@@ -1,0 +1,10 @@
+{% if directives %}{{ directives }}
+{% endif %}{{ route }}
+
+{{ title }}
+
+{{ molecule_block }}
+{% if appendix_block %}
+
+{{ appendix_block }}
+{% endif %}

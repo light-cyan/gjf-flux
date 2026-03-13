@@ -1,0 +1,2 @@
+{{ charge_multi | join(' ') }}
+{{ coordinates | join('\n') }}

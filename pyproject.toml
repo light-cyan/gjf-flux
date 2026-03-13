@@ -1,0 +1,22 @@
+[project]
+name = "gjf-flux"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "typing-extensions>=4.15.0",
+]
+
+
+[project.scripts]
+gjf-flux="gjf_flux.main:main_cli"
+
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.setuptools.package-data]
+"gjf_flux" = ["assets/templates/*.txt"]
