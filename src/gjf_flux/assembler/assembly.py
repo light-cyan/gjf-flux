@@ -14,22 +14,27 @@ class TaskBlock(Renderable):
     """
 
     def __init__(self,
-                 directives: Directives | str,
-                 route: Route | str,
-                 title: Title,
-                 molecule_blocks: Sequence[MoleculeBlock | str],
+                 directives: Optional[Directives | str] = None,
+                 route: Optional[Route | str] = None,
+                 title: Optional[Title] = None,
+                 molecule_blocks: Optional[Sequence[MoleculeBlock | str]] = None,
                  appendix_blocks: Optional[Sequence[AppendixBlock | str]] = None,
                  _raw_content: Optional[str] = None
                  ) -> None:
         if _raw_content is not None:
             super().__init__(content=_raw_content)
         else:
+            if any(attr is None for attr in [directives, route, title, molecule_blocks]):
+                raise ValueError(
+                    "One or more necessary component for forming the GauJobFile is missing"
+                )
+
             super().__init__(
                 directives=str(directives).strip(),
                 route=str(route).strip(),
                 title=str(title).strip(),
                 molecule_block="\n\n".join(
-                    [str(block).strip() for block in molecule_blocks]
+                    [str(block).strip() for block in molecule_blocks or []]
                 ),
                 appendix_block="\n\n".join(
                     [str(block).strip() for block in appendix_blocks]

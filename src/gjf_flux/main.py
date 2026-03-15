@@ -131,10 +131,29 @@ def assemble_directives_cli(argv: List[str]) -> None:
     )
     _args, unknown = parser.parse_known_args(argv)
 
+    if len(unknown) == 0:
+        parser.error(
+            "No directives provided. Provide pairs like: --chk job.chk --mem 16GB --nprocshared 16"
+        )
+    if len(unknown) % 2 != 0:
+        parser.error(
+            "Malformed directives: expected '--key value' pairs, got an odd number of tokens. "
+            "Example: --chk job.chk --mem 16GB --nprocshared 16"
+        )
+
     parsed_dict: Dict[str, str] = {}
     for i in range(0, len(unknown), 2):
-        key = unknown[i].lstrip("-")
-        value = unknown[i+1]
+        raw_key = unknown[i]
+        if not raw_key.startswith("-"):
+            parser.error(
+                f"Malformed directive key '{raw_key}'. Keys must start with '-' (e.g., --chk job.chk)"
+            )
+        key = raw_key.lstrip("-")
+        if key == "":
+            parser.error(
+                "Malformed directive key: '-' or '--' is not a valid key")
+
+        value = unknown[i + 1]
         parsed_dict[key] = value
 
     sys.stdout.write(str(
@@ -235,7 +254,7 @@ def assemble_job_cli(argv: List[str]) -> None:
                      for molFile in args.molecule]
     appendix_objs = [AppendixBlock.load(appFile)
                      for appFile in args.appendices] \
-        if args.appendix else None
+        if args.appendices else None
 
     sys.stdout.write(str(
         GauJob(
